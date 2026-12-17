@@ -2,7 +2,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from database import db_connect
+from database import connect_to_database
 
 app = FastAPI()
 
@@ -28,7 +28,7 @@ def testPost(message: TestMessage):
     cursor = None
 
     try:
-        connection = db_connect()
+        connection = connect_to_database()
 
         cursor = connection.cursor()
 
